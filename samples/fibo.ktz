@@ -1,0 +1,35 @@
+{
+    // Ввод числа
+    out("Введите число для последовательности Фибоначчи:");
+    set(n, in());
+
+    // Генерация последовательности Фибоначчи
+    set(fib, list(0, 1));
+    for(i, rng(sub(n, 1)), {
+        append(fib, add(get(fib, i), get(fib, add(i,1))));
+    });
+
+    // Выбор чётных чисел
+    set(evens, list());
+    for(i, rng(add(n,1)), {
+        if(eq(mod(get(fib, i), 2), 0), {
+            append(evens, get(fib, i));
+        });
+    });
+
+    // Вычисление произведения квадратов
+    set(prod, 1);
+    for(i, rng(len(evens)), {
+        if(neq(get(evens, i), 0), {
+            set(prod, mul(prod, mul(get(evens, i), get(evens, i))));
+        });
+    });
+
+    out(1)
+    
+    // Вывод результата
+    out("Последовательность Фибоначчи:", fib);
+    out("Чётные числа из нее:", evens);
+    out("Произведение квадратов чётных чисел:", prod);
+    out("Последнее число:", get(fib, n));
+}
